@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+</head>
+<body>
+    
+
+<input type="range" id="length" placeholder="Password length" min="4" max="50" onchange="generatePassword()">
+    
+<p id="password"></p>
+
+
+<script>
+
+
+ 
+
+
+    
+        function generatePassword() {
+
+            let length = document.getElementById("length").value;
+            let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
+            let numbers = '1234567890'
+            let special = "~!@#$%^&*()-_[]|;:/?<>,{}"
+            let allChars = chars + numbers +special
+            let password = ""
+
+            password += Math.floor(Math.random()*numbers.length)
+            password += Math.floor(Math.random()*special.length)
+
+            for (let i = 0; i < length; i++) {
+                let randomIndex = Math.floor(Math.random() * allChars.length);
+                password += allChars[randomIndex];
+            }
+
+            document.getElementById("password").innerText = password;
+
+
+
+        }
+
+</script>
+
+</body>
+</html>
